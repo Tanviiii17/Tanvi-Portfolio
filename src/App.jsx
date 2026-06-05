@@ -292,8 +292,8 @@ const Experience = () => {
   ];
   return (
     <PageWrapper>
-      <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} style={{ fontFamily: 'serif' }} className="text-5xl font-light italic mb-16 text-[#3C2A21]">Work Journey.</motion.h2>
-      <div className="space-y-12">
+      <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} style={{ fontFamily: 'serif' }} className="text-[clamp(2.5rem,8vw,3rem)] md:text-5xl font-light italic mb-10 md:mb-16 text-[#3C2A21]">Work Journey.</motion.h2>
+      <div className="space-y-8 md:space-y-12 w-full">
         {experiences.map((exp, i) => (
           <motion.div 
             key={i} 
@@ -301,18 +301,21 @@ const Experience = () => {
             whileInView={{ opacity: 1, y: 0 }} 
             viewport={{ once: true }} 
             transition={{ duration: 0.6, delay: i * 0.15, ease: [0.22, 1, 0.36, 1] }}
-            className="p-10 lg:p-16 rounded-[4rem] border border-[#D7C3B5] bg-white shadow-xl group text-[#3C2A21]"
+            className="p-6 md:p-10 lg:p-16 rounded-[2rem] md:rounded-[4rem] border border-[#D7C3B5] bg-white shadow-xl group text-[#3C2A21] w-full"
           >
-            <div className="flex flex-col md:flex-row justify-between mb-8 border-b border-black/5 pb-8">
-              <div>
-                <h3 className="text-4xl font-black tracking-tighter uppercase group-hover:text-[#A855F7] transition-colors">{exp.role}</h3>
-                <p className="text-xl font-bold mt-2 opacity-40">{exp.company}</p>
+            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 md:gap-0 mb-6 md:mb-8 border-b border-black/5 pb-6 md:pb-8 w-full">
+              <div className="w-full md:w-auto">
+                <h3 className="text-[clamp(1.5rem,6vw,2.25rem)] md:text-4xl font-black tracking-tighter uppercase group-hover:text-[#A855F7] transition-colors leading-tight">{exp.role}</h3>
+                <p className="text-[clamp(1rem,4vw,1.25rem)] md:text-xl font-bold mt-2 opacity-40">{exp.company}</p>
               </div>
-              <span className="bg-[#3C2A21] text-white px-6 py-2 rounded-full text-xs font-black uppercase tracking-widest h-fit">{exp.date}</span>
+              <span className="bg-[#3C2A21] text-white px-4 md:px-6 py-2 rounded-full text-[clamp(0.65rem,2.5vw,0.75rem)] md:text-xs font-black uppercase tracking-widest h-fit whitespace-nowrap self-start md:self-auto">{exp.date}</span>
             </div>
-            <ul className="space-y-4">
+            <ul className="space-y-3 md:space-y-4 w-full">
               {exp.points.map((p, j) => (
-                <li key={j} className="flex gap-4 items-start text-lg font-bold opacity-60"><ChevronRight size={20} className="text-[#A855F7] mt-1 shrink-0" /> {p}</li>
+                <li key={j} className="flex gap-3 md:gap-4 items-start text-[clamp(0.875rem,3.5vw,1.125rem)] md:text-lg font-bold opacity-60 w-full">
+                  <ChevronRight size={20} className="text-[#A855F7] mt-1 shrink-0" /> 
+                  <span className="flex-1">{p}</span>
+                </li>
               ))}
             </ul>
           </motion.div>
@@ -1120,11 +1123,11 @@ const AppContent = () => {
       <footer className="py-12 border-t border-black/5 text-center mt-auto relative z-10 text-[#3C2A21]"><p className="text-[10px] font-black uppercase tracking-[0.5em] opacity-30">© 2026 Tanvi Singh • Systems Operational</p></footer>
       <AnimatePresence>
         {isMenuOpen && (
-          <motion.div initial={{ opacity: 0, x: '100%' }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: '100%' }} className="fixed inset-0 z-[200] bg-[#FDF6F0] flex flex-col p-12 lg:hidden">
-            <div className="flex justify-between items-center mb-24"><span className="font-black italic text-3xl text-[#3C2A21]">Tanvi.</span><button onClick={() => setIsMenuOpen(false)} className="p-5 bg-[#3C2A21] text-white rounded-3xl"><X /></button></div>
-            <nav className="flex flex-col gap-10">
+          <motion.div initial={{ opacity: 0, x: '100%' }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: '100%' }} className="fixed inset-0 z-[200] bg-[#FDF6F0] flex flex-col p-8 md:p-12 lg:hidden overflow-y-auto">
+            <div className="flex justify-between items-center mb-16 md:mb-24"><span className="font-black italic text-3xl text-[#3C2A21]">Tanvi.</span><button onClick={() => setIsMenuOpen(false)} className="p-4 md:p-5 bg-[#3C2A21] text-white rounded-2xl md:rounded-3xl"><X /></button></div>
+            <nav className="flex flex-col gap-8 md:gap-10">
               {navItems.concat({ label: "Let's Connect", id: 'contact' }).map((item) => (
-                <button key={item.id} onClick={() => scrollTo(item.id)} className="text-left text-5xl font-light italic hover:text-[#A855F7] transition-all uppercase tracking-tighter text-[#3C2A21]" style={{ fontFamily: 'serif' }}>{item.label}.</button>
+                <button key={item.id} onClick={() => scrollTo(item.id)} className="text-left text-[clamp(2.5rem,10vw,3rem)] md:text-5xl font-light italic hover:text-[#A855F7] transition-all uppercase tracking-tighter text-[#3C2A21]" style={{ fontFamily: 'serif' }}>{item.label}.</button>
               ))}
             </nav>
           </motion.div>
